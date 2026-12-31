@@ -1,25 +1,17 @@
-x-logging: &logging
-  driver: local
-  options:
-    max-size: 100m
-    max-file: 5
-
 x-hardened: &hardened
   read_only: true
-  security_opt:
-    - no-new-privileges:true
   cap_drop:
     - ALL
   tmpfs:
     - /tmp
-  logging: *logging
 
 services:
   app:                          # stock node + mounted code, no image build; only ./cache is writable
     <<: *hardened
     image: node:alpine
+    init: true
     restart: unless-stopped
-    user: "1000:1000"
+    user: node
     working_dir: /app
     command: ["node", "server/server.mjs"]
     env_file: .env
@@ -29,13 +21,18 @@ services:
       - ./server:/app/server:ro
       - ./public:/app/public:ro
       - ./cache:/app/cache
+    cpus: 0.5
+    mem_limit: 512m
+    pids_limit: 128
 
   tunnel:
     <<: *hardened
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared
     restart: unless-stopped
     depends_on:
       - app
     command: tunnel run --token ${TUNNEL_TOKEN}
     environment:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    pids_limit: 128
+    mem_limit: 256m
