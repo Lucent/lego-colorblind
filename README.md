@@ -22,8 +22,12 @@ Stock `node:alpine` with the repo bind-mounted read-only — no image to build. 
 For local development:
 
 ```
-REBRICKABLE_API_KEY=... node server/server.mjs
-node --test test/
+PORT=8080 REBRICKABLE_API_KEY=... node server/server.mjs
+node --test test/*.test.mjs
 ```
 
 The tests verify CIEDE2000 against the Sharma reference pairs and the simulation and grouping pipeline against known confusable LEGO color pairs.
+
+## License
+
+AGPL-3.0. See [LICENSE](LICENSE).

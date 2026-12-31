@@ -33,8 +33,8 @@ figcaption	{ font-size: small; margin-top: 1ex; text-align: center; }
 figure img	{ height: 6em; vertical-align: middle; }
 form		{ display: inline; }
 footer		{ margin: 1rem; color: #777; }
-addr		{ font-size: 0.7em; font-weight: 600; }
-addr img	{ vertical-align: top; }
+address		{ font-style: normal; font-size: 0.7em; font-weight: 600; }
+address img	{ vertical-align: top; }
 
 h2			{ border-radius: 6px; }
 section, h4, input	{ box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); border: thin solid #efbdbd; }

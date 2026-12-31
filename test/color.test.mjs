@@ -1,4 +1,4 @@
-/* Run: node --test test/
+/* Run: node --test test/*.test.mjs
    CIEDE2000 checked against Sharma, Wu & Dalal 2005 published test pairs.
    CVD simulation checked for identity at severity 0 and known invariants. */
 import { test } from "node:test";

@@ -14,7 +14,7 @@ import { createReadStream } from "node:fs";
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PUBLIC = path.join(ROOT, "public");
 const CACHE = process.env.CACHE_DIR ?? path.join(ROOT, "cache");
-const PORT = process.env.PORT ?? 8080;
+const PORT = process.env.PORT;
 const API_KEY = process.env.REBRICKABLE_API_KEY;
 
 const API_TTL = 28 * 86400 * 1000;      // set inventories change rarely
@@ -94,7 +94,7 @@ async function rebrickable(url) {
 }
 
 // Slim inventories to the fields the client renders; follow pagination
-// so sets with >1000 part lines arrive whole (the PHP version dropped them).
+// so sets with >1000 part lines arrive whole.
 async function fetchSet(setNum, parts) {
 	const base = `https://rebrickable.com/api/v3/lego/sets/${setNum}/`;
 	if (!parts) {
@@ -132,9 +132,10 @@ function send(res, status, body, type = "application/json", maxAge = 3600) {
 }
 
 const server = http.createServer(async (req, res) => {
+	res.on("finish", () => console.log(`${req.headers["cf-connecting-ip"] ?? req.socket.remoteAddress} ${req.method} ${req.url} ${res.statusCode}`));
 	const url = new URL(req.url, "http://localhost");
 	try {
-		const api = url.pathname.match(/^\/api\/set\/([a-zA-Z0-9._-]{1,32})(\/parts)?$/);
+		const api = url.pathname.match(/^\/api\/set\/([a-zA-Z0-9][a-zA-Z0-9._-]{0,31})(\/parts)?$/);
 		if (api) {
 			send(res, 200, await apiSet(api[1], !!api[2]));
 			return;
